@@ -1,23 +1,30 @@
-import type { TaskData } from "../types";
-
+import type { RootState, AppDispatch } from "../lib/store";
 import Task from "./Task";
+import { useDispatch, useSelector } from "react-redux";
+import { updateTaskState } from "../lib/store";
 
-type TaskListProps = {
-  loading?: boolean;
-  tasks: TaskData[];
-  onPinTask: (id: string) => void;
-  onArchiveTask: (id: string) => void;
-};
-
-export default function TaskList({
-  loading = false,
-  tasks,
-  onPinTask,
-  onArchiveTask,
-}: TaskListProps) {
+export default function TaskList() {
+  const tasks = useSelector((state: RootState) => {
+    const tasksInOrder = [
+      ...state.taskbox.tasks.filter((t) => t.state === "TASK_PINNED"),
+      ...state.taskbox.tasks.filter((t) => t.state !== "TASK_PINNED"),
+    ];
+    const filteredTasks = tasksInOrder.filter(
+      (t) => t.state === "TASK_INBOX" || t.state === "TASK_PINNED"
+    );
+    return filteredTasks;
+  });
+  const { status } = useSelector((state: RootState) => state.taskbox);
+  const dispatch = useDispatch<AppDispatch>();
+  const pinTask = (value: string) => {
+    dispatch(updateTaskState({ id: value, newTaskState: "TASK_PINNED" }));
+  };
+  const archiveTask = (value: string) => {
+    dispatch(updateTaskState({ id: value, newTaskState: "TASK_ARCHIVED" }));
+  };
   const events = {
-    onPinTask,
-    onArchiveTask,
+    onPinTask: pinTask,
+    onArchiveTask: archiveTask,
   };
   const LoadingRow = (
     <div className="loading-item">
@@ -28,7 +35,7 @@ export default function TaskList({
     </div>
   );
 
-  if (loading) {
+  if (status === "loading") {
     return (
       <div className="list-items" data-testid="loading" key="loading">
         {LoadingRow}
