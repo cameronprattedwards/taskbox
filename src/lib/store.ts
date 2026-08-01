@@ -3,6 +3,7 @@ import { type TaskData } from "../types";
 import {
   configureStore,
   createSlice,
+  createAsyncThunk,
   type PayloadAction,
 } from "@reduxjs/toolkit";
 
@@ -24,6 +25,21 @@ const TaskBoxData: TaskBoxState = {
   tasks: defaultTasks,
   status: "idle",
 };
+
+export const fetchTasks = createAsyncThunk("taskbox/fetchTasks", async () => {
+  const response = await fetch(
+    "https://jsonplaceholder.typicode.com/todos?userId=1"
+  );
+  const data = await response.json();
+  const result = data.map(
+    (task: { id: number; title: string; completed: boolean }) => ({
+      id: `${task.id}`,
+      title: task.title,
+      state: task.completed ? "TASK_ARCHIVED" : "TASK_INBOX",
+    })
+  );
+  return result;
+});
 
 const TasksSlice = createSlice({
   name: "taskbox",
