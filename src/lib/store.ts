@@ -13,16 +13,9 @@ interface TaskBoxState {
   error: string | null;
 }
 
-const defaultTasks: TaskData[] = [
-  { id: "1", title: "Something", state: "TASK_INBOX" },
-  { id: "2", title: "Something more", state: "TASK_INBOX" },
-  { id: "3", title: "Something else", state: "TASK_INBOX" },
-  { id: "4", title: "Something again", state: "TASK_INBOX" },
-];
-
 const TaskBoxData: TaskBoxState = {
   error: null,
-  tasks: defaultTasks,
+  tasks: [],
   status: "idle",
 };
 
@@ -54,6 +47,24 @@ const TasksSlice = createSlice({
         task.state = action.payload.newTaskState;
       }
     },
+  },
+  extraReducers(builder) {
+    builder
+      .addCase(fetchTasks.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+        state.tasks = [];
+      })
+      .addCase(fetchTasks.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.error = null;
+        state.tasks = action.payload;
+      })
+      .addCase(fetchTasks.rejected, (state) => {
+        state.status = "failed";
+        state.error = "something went wrong";
+        state.tasks = [];
+      });
   },
 });
 
