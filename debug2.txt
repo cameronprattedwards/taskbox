@@ -1,0 +1,77 @@
+I've been running `git push -u origin change-task-background`. Same issues as when I pushed on the main branch to its corresponding remote. `git checkout main
+
+git push -u origin main` Gives the same issue as always.
+
+`git ls-remote origin` returns no output.
+
+git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | sort -k3 -n | tail -30
+
+blob 56cb6925a41b98f8eff6332a730f20043eeb96ad 33102 storybook-static/assets/WithTooltip-IO6J4KBT-BIyud3ez.js
+
+blob edbc24a32d7cda4676c9b0e96d46fa343e9c7ff7 34036 src/assets/icon/percolate.ttf
+
+blob 17884562581ae30dda37f72c55db453e4b120f39 34112 src/assets/icon/percolate.woff
+
+blob 5fb4ffd826b61a92cc8cc21188e5ad13f6b8271b 34208 src/assets/icon/percolate.eot
+
+blob 8097a370777a782bbe52082a338584d04e62e796 40767 src/stories/assets/share.png
+
+blob 6ffe6feabdc17f715771b69fd7f33ec2c57e7c30 42336 src/stories/assets/accessibility.png
+
+blob 8f79b08cdf28f568a9bfc9d2fee39bd85d4831e3 44246 src/stories/assets/figma-plugin.png
+
+blob 1535eb9b8192efc0992daf0a0adc1d424660890d 44374 src/stories/assets/theming.png
+
+blob c527ba49cf63b3e9462f2a8f6e7f650ee28d1950 47072 storybook-static/nunito-sans-regular.woff2
+
+blob 19fcc944a152862670ea6adaa1cf3fd4926474fa 47144 storybook-static/nunito-sans-bold.woff2
+
+blob d4ac39a0ced924068b7625735c9bccac7b17f45d 49313 src/stories/assets/testing.png
+
+blob 33563d8bf4cde9714ef7dbeadabc769bba555dde 49460 storybook-static/nunito-sans-bold-italic.woff2
+
+blob 827096daec30f761f6b910650db2c80183227c3b 49620 storybook-static/nunito-sans-italic.woff2
+
+blob deadc3ef1a6f49be924ab03eea6563f14b8bbc1f 56447 src/assets/font/OpenSans-Light-webfont.svg
+
+blob 46a8f4c6ca5a931f31ea36aaf61a91f8d7fb2157 58495 src/assets/font/OpenSans-Regular-webfont.svg
+
+blob 4d7d3b1cbbb11e67f8a2075394eb5ed2930a48f7 77953 storybook-static/assets/syntaxhighlighter-IQDEPFLK-CIStOaiI.js
+
+blob 2dd98b405a251e9e9ce9d1311f80acfcf5d6a052 105312 storybook-static/addon-visual-tests-assets/visual-test-illustration.mp4
+
+blob 3a4f55bd48331212b0323cadb9218a53e672ba34 140505 src/assets/icon/percolate.svg
+
+blob 5fd355f53d4898b5d0b5344fa7f34e0b03392cf9 162274 yarn.lock
+
+blob e98e5d7dac0de7f0bc30cf3de4e5315d50f0fa2e 165305 yarn.lock
+
+blob 26e5cc41eb02b981db8aaaadb2fd12ba51ca4709 166074 yarn.lock
+
+blob c838d3c44e1811098c08de9883398fa82aa1eee6 184875 storybook-static/assets/react-18-B6QKHysz.js
+
+blob 2622e594b8c09487b14776940243bed54a9db0c3 429283 storybook-static/sb-addons/storybook-core-server-presets-0/common-manager-bundle.js
+
+blob 95deb38a88de416671e20ebc28dcd397d6910331 467366 src/stories/assets/addon-library.png
+
+blob 2d99a9f2c60446d2949e745ccf7a5a27ce7f9196 568201 storybook-static/sb-addons/chromatic-com-storybook-1/manager-bundle.js
+
+blob 6a8d280ad4e53e33bff4d79baff0031a23306806 802701 storybook-static/assets/DocsRenderer-GHJI37HO-D5k9DiDl.js
+
+blob 653405d1bc013d837d9abd06dcfa15837dcc0d4e 892011 storybook-static/sb-manager/runtime.js
+
+blob ca8a84d919f529fa09eaf902283de6c37a2a1173 1305308 storybook-static/assets/iframe-dFXnMAmk.js
+
+blob f979d768e2b3a4259fec159a9d2fd0aeb370a22d 2992863 .yarn/releases/yarn-4.12.0.cjs
+
+blob 4507177ef1b5441a6fd4ab99347ec2b3c7e5ac93 3152157 storybook-static/sb-manager/globals-runtime.js
+
+git bundle create taskbox.bundle --all
+
+Enumerating objects: 187, done.
+
+Counting objects: 100% (187/187), done.
+
+Compressing objects: 100% (174/174), done.
+
+Total 187 (delta 38), reused 0 (delta 0), pack-reused 0
