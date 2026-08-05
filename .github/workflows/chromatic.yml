@@ -1,3 +1,4 @@
+# Name
 name: "Chromatic deployment"
 
 on: push
