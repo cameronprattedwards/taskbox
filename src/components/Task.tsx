@@ -34,7 +34,6 @@ export default function Task({
           readOnly
           name="title"
           id={`title-${id}`}
-          style={{ backgroundColor: "red" }}
         />
       </label>
       {state !== "TASK_ARCHIVED" && (
