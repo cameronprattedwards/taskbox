@@ -1,6 +1,7 @@
 # Name
 name: "Chromatic deployment"
 
+# ON
 on: push
 
 jobs:
